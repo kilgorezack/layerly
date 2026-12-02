@@ -639,6 +639,24 @@ button {
   flex: none;
   white-space: nowrap;
 }
+.credit-sep {
+  flex: none;
+  margin: 0 -6px;
+  color: var(--muted-2);
+}
+.credit {
+  flex: none;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.credit:hover,
+.credit:focus-visible {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+}
 .privacy svg {
   width: 13px;
   height: 13px;
@@ -1266,6 +1284,9 @@ input.diamond:focus-visible {
   }
   .privacy {
     margin-left: 0;
+  }
+  .credit-sep {
+    display: none;
   }
   .layers-panel {
     width: 230px;
