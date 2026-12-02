@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <Style id="park">
+      <LineStyle><color>ff00aa00</color><width>3</width></LineStyle>
+      <PolyStyle><color>7f00ff00</color></PolyStyle>
+    </Style>
+    <Placemark>
+      <name>Meadow</name>
+      <styleUrl>#park</styleUrl>
+      <Polygon>
+        <outerBoundaryIs><LinearRing><coordinates>
+          -122.0,37.0,10 -122.0,37.1,10 -121.9,37.1,10 -121.9,37.0,10 -122.0,37.0,10
+        </coordinates></LinearRing></outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+  </Document>
+</kml>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <Schema name="site" id="siteSchema">
+      <SimpleField type="int" name="capacity"/>
+      <SimpleField type="string" name="operator"/>
+    </Schema>
+    <Placemark>
+      <name>Tower 7</name>
+      <description><![CDATA[<b>Bold</b> & <script>alert(1)</script>]]></description>
+      <ExtendedData>
+        <Data name="status"><value>active</value></Data>
+        <Data name="height_m"><value>42</value></Data>
+        <SchemaData schemaUrl="#siteSchema">
+          <SimpleData name="capacity">12</SimpleData>
+          <SimpleData name="operator">Northwind</SimpleData>
+        </SchemaData>
+      </ExtendedData>
+      <Point><coordinates>2.35,48.85</coordinates></Point>
+    </Placemark>
+  </Document>
+</kml>

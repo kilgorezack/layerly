@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2">
+  <Document>
+    <name>Survey</name>
+    <Placemark><name>Loose</name><Point><coordinates>1,1</coordinates></Point></Placemark>
+    <Folder>
+      <name>Trails</name>
+      <Placemark><name>Ridge</name><LineString><coordinates>1,1,100 2,2,120 3,2,130</coordinates></LineString></Placemark>
+      <Folder>
+        <name>Closed</name>
+        <Placemark><name>Washout</name><LineString><coordinates>3,3 4,4</coordinates></LineString></Placemark>
+        <Placemark><name>No geometry</name></Placemark>
+      </Folder>
+    </Folder>
+    <Folder>
+      <name>Imagery</name>
+      <GroundOverlay>
+        <name>Scan</name>
+        <Icon><href>files/scan.png</href></Icon>
+        <LatLonBox><north>2</north><south>1</south><east>2</east><west>1</west></LatLonBox>
+      </GroundOverlay>
+      <ScreenOverlay><name>Legend</name></ScreenOverlay>
+    </Folder>
+    <NetworkLink><name>Live feed</name><Link><href>http://example.com/feed.kml</href></Link></NetworkLink>
+    <gx:Tour><name>Flyover</name></gx:Tour>
+  </Document>
+</kml>

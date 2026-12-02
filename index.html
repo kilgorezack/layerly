@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Layerly: KMZ &amp; KML to GeoJSON converter</title>
+    <meta name="description" content="Peel back the layers on your map data. Convert KMZ and KML files to GeoJSON and explore them on a map, entirely in your browser." />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Layerly" />
+    <meta property="og:title" content="Layerly: KMZ & KML to GeoJSON converter" />
+    <meta property="og:description" content="Peel back the layers on your map data. Convert KMZ and KML to GeoJSON in your browser. Your files never leave your device." />
+    <meta property="og:image" content="/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Layerly: KMZ & KML to GeoJSON converter" />
+    <meta name="twitter:description" content="Peel back the layers on your map data." />
+    <meta name="twitter:image" content="/og-image.png" />
+  </head>
+  <body>
+    <div class="app" id="app" data-view="map" data-state="empty">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Layerly home" data-slot="wordmark"></a>
+        <div class="view-toggle" role="tablist" aria-label="View">
+          <button type="button" role="tab" data-view="map" aria-selected="true">Map</button>
+          <button type="button" role="tab" data-view="json" aria-selected="false">JSON</button>
+        </div>
+        <nav class="actions" aria-label="File actions">
+          <button type="button" class="btn btn-primary" id="btn-open" title="Open a KMZ, KML or GeoJSON file (O)">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5h4l1.5 1.5H14v6.5H2z" /></svg>
+            <span>Open</span>
+          </button>
+          <div class="split" id="download-group">
+            <button type="button" class="btn" id="btn-download" disabled title="Download .geojson">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8m-3.5-3.5L8 10.5 11.5 7M3 13.5h10" /></svg>
+              <span>Download</span>
+            </button>
+            <button type="button" class="btn btn-caret" id="btn-download-menu" disabled aria-haspopup="menu" aria-expanded="false" aria-label="Download options">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5" /></svg>
+            </button>
+            <div class="menu" id="download-menu" role="menu" hidden>
+              <button type="button" role="menuitem" data-export="all">
+                <strong>All features</strong><span>Full GeoJSON, every layer</span>
+              </button>
+              <button type="button" role="menuitem" data-export="visible">
+                <strong>Visible layers only</strong><span>Skips folders hidden in the Layers panel</span>
+              </button>
+            </div>
+          </div>
+          <button type="button" class="btn" id="btn-copy" disabled title="Copy GeoJSON to clipboard">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 5.5h7v8h-7zM3.5 10.5v-8h7" /></svg>
+            <span>Copy</span>
+          </button>
+          <button type="button" class="btn btn-quiet" id="btn-clear" disabled title="Clear and start over">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 4.5h9m-7.5 0V3h4v1.5m-5 0 .5 9h5l.5-9" /></svg>
+            <span>Clear</span>
+          </button>
+        </nav>
+      </header>
+
+      <div class="notices" id="notices" aria-live="polite"></div>
+
+      <main class="workspace" id="workspace">
+        <section class="map-pane" aria-label="Map">
+          <div id="map" class="map"></div>
+          <div class="map-overlays" id="map-overlays">
+            <div class="basemap-switch" role="radiogroup" aria-label="Basemap">
+              <button type="button" role="radio" data-basemap="satellite">Satellite</button>
+              <button type="button" role="radio" data-basemap="osm">Streets</button>
+            </div>
+          </div>
+
+          <div class="empty-state" id="empty-state">
+            <div class="dropzone" id="dropzone">
+              <div class="dropzone-sheets" aria-hidden="true"><i></i><i></i></div>
+              <div class="dropzone-inner">
+                <div class="empty-mark" data-slot="mark"></div>
+                <h1>Drop a KMZ or KML file here</h1>
+                <p class="tagline">Peel back the layers on your map data.</p>
+                <div class="empty-actions">
+                  <button type="button" class="btn btn-primary btn-lg" id="btn-choose">Choose a file</button>
+                  <button type="button" class="btn btn-lg" id="btn-sample">Try a sample</button>
+                </div>
+                <p class="formats">.kmz &middot; .kml &middot; .geojson &middot; .json, up to about 50&nbsp;MB</p>
+                <p class="empty-error" id="empty-error" role="alert" hidden></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="busy" id="busy" hidden>
+            <div class="busy-card">
+              <span class="busy-stack" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span id="busy-text">Converting…</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="divider" id="divider" role="separator" aria-orientation="vertical" aria-label="Resize panes" tabindex="0"></div>
+
+        <section class="json-pane" aria-label="GeoJSON">
+          <header class="pane-head">
+            <h2>GeoJSON</h2>
+            <span class="json-status" id="json-status" data-state="idle">Empty</span>
+            <button type="button" class="link-btn" id="btn-format" title="Re-indent the JSON">Format</button>
+          </header>
+          <div class="truncation-note" id="truncation-note" hidden></div>
+          <div class="editor" id="editor"></div>
+          <div class="json-error" id="json-error" role="status" hidden>
+            <strong>Invalid JSON.</strong> <span id="json-error-text"></span>
+            <em>The map shows the last valid version.</em>
+          </div>
+        </section>
+      </main>
+
+      <footer class="statusbar">
+        <div class="info" id="info"><span class="info-idle">No file loaded</span></div>
+        <div class="privacy">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" /></svg>
+          Your files never leave your browser.
+        </div>
+      </footer>
+
+      <div class="drop-overlay" id="drop-overlay" aria-hidden="true">
+        <div class="drop-overlay-card">
+          <div data-slot="mark"></div>
+          <strong>Drop to open</strong>
+          <span>KMZ, KML or GeoJSON</span>
+        </div>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <input type="file" id="file-input" hidden accept=".kmz,.kml,.geojson,.json,application/vnd.google-earth.kmz,application/vnd.google-earth.kml+xml,application/geo+json,application/json" />
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

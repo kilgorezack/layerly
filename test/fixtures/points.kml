@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Points</name>
+    <Style id="red">
+      <IconStyle><color>ff0000ff</color><scale>1.2</scale></IconStyle>
+    </Style>
+    <Placemark>
+      <name>Summit</name>
+      <description>Highest point on the ridge</description>
+      <styleUrl>#red</styleUrl>
+      <Point><coordinates>-105.6162,40.2549,4345</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Trailhead</name>
+      <Point><coordinates>-105.5800,40.2700</coordinates></Point>
+    </Placemark>
+  </Document>
+</kml>
